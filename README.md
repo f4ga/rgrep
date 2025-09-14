@@ -24,7 +24,7 @@ Download the latest v1 binary from [GitHub Releases](https://github.com/f4ga/rgr
 
 ```bash
 # Download the binary for your platform
-curl -L https://github.com/f4ga/rgrep/releases/download/v1.0.0/rgrep-linux-x64 -o rgrep
+curl -L https://github.com/manwwe/rgrep/releases/download/v1.0.0/rgrep-linux-x64 -o rgrep
 
 # Make it executable
 chmod +x rgrep
@@ -99,6 +99,7 @@ rgrep "pattern" -  # Explicit stdin
 ## CLI Usage Examples
 
 ### Complex Searches
+
 ```bash
 # Multi-flag combinations
 rgrep -Ei -C 2 -r --exclude "*.tmp" "error.*failed" /var/log/
@@ -114,6 +115,7 @@ rgrep -En --color=always "fn \w+" src/main.rs
 ```
 
 ### Recursive Search Examples
+
 ```bash
 # Search all Rust files recursively
 rgrep -r "unsafe" src/
@@ -127,31 +129,31 @@ rgrep -r --exclude "*.log" --exclude "*.tmp" --exclude-dir "node_modules" "patte
 
 ## Main Options/Flags
 
-| Flag | Long Form | Description |
-|------|-----------|-------------|
-| `-i` | `--ignore-case` | Case-insensitive matching |
-| `-n` | `--line-number` | Show line numbers |
-| `-v` | `--invert-match` | Show non-matching lines |
-| `-c` | `--count` | Count matching lines |
-| `-E` | `--extended-regexp` | Use regular expressions |
-| `-r` | `--recursive` | Search directories recursively |
-| `-l` | `--files-with-matches` | Show only filenames with matches |
-| `-L` | `--files-without-match` | Show only filenames without matches |
-| `-A NUM` | `--after-context=NUM` | Show NUM lines after matches |
-| `-B NUM` | `--before-context=NUM` | Show NUM lines before matches |
-| `-C NUM` | `--context=NUM` | Show NUM lines around matches |
-|  | `--color=MODE` | Color output (never/always/auto) |
-|  | `--exclude=PATTERN` | Exclude files matching glob pattern |
-|  | `--exclude-dir=PATTERN` | Exclude directories matching pattern |
+| Flag     | Long Form               | Description                          |
+| -------- | ----------------------- | ------------------------------------ |
+| `-i`     | `--ignore-case`         | Case-insensitive matching            |
+| `-n`     | `--line-number`         | Show line numbers                    |
+| `-v`     | `--invert-match`        | Show non-matching lines              |
+| `-c`     | `--count`               | Count matching lines                 |
+| `-E`     | `--extended-regexp`     | Use regular expressions              |
+| `-r`     | `--recursive`           | Search directories recursively       |
+| `-l`     | `--files-with-matches`  | Show only filenames with matches     |
+| `-L`     | `--files-without-match` | Show only filenames without matches  |
+| `-A NUM` | `--after-context=NUM`   | Show NUM lines after matches         |
+| `-B NUM` | `--before-context=NUM`  | Show NUM lines before matches        |
+| `-C NUM` | `--context=NUM`         | Show NUM lines around matches        |
+|          | `--color=MODE`          | Color output (never/always/auto)     |
+|          | `--exclude=PATTERN`     | Exclude files matching glob pattern  |
+|          | `--exclude-dir=PATTERN` | Exclude directories matching pattern |
 
 ## Exit Codes
 
-| Code | Meaning |
-|------|---------|
-| 0 | Success - matches found |
-| 1 | No matches found |
-| 2 | Invalid arguments or usage error |
-| 3 | File I/O or system error |
+| Code | Meaning                          |
+| ---- | -------------------------------- |
+| 0    | Success - matches found          |
+| 1    | No matches found                 |
+| 2    | Invalid arguments or usage error |
+| 3    | File I/O or system error         |
 
 ## Project Structure
 
